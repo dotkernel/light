@@ -13,7 +13,7 @@ class ConfigProviderTest extends TestCase
     /** @var array<string, array<string, mixed>>*/
     protected array $config = [];
 
-    protected function setup(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

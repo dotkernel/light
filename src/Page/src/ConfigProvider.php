@@ -14,8 +14,9 @@ use Mezzio\Application;
 class ConfigProvider
 {
     /**
-    @return array{
+     * @return array{
      *     dependencies: array<mixed>,
+     *     routes: array<mixed>,
      *     templates: array<mixed>,
      * }
      */
@@ -23,12 +24,13 @@ class ConfigProvider
     {
         return [
             'dependencies' => $this->getDependencies(),
+            'routes'       => $this->getRoutes(),
             'templates'    => $this->getTemplates(),
         ];
     }
 
     /**
-    @return array{
+     * @return array{
      *     delegators: array<class-string, array<class-string>>,
      *     factories: array<class-string, class-string>,
      *     aliases: array<class-string, class-string>
@@ -53,7 +55,23 @@ class ConfigProvider
     }
 
     /**
-    @return array{
+     * Page routes. Each key is the URI segment after "/page/", and each value is the template name.
+     * The RoutesDelegator registers each entry as "/page/<key>" with the route name "page::<value>".
+     *
+     * @return array{page: array<non-empty-string, non-empty-string>}
+     */
+    public function getRoutes(): array
+    {
+        return [
+            'page' => [
+                'about'      => 'about',
+                'who-we-are' => 'who-we-are',
+            ],
+        ];
+    }
+
+    /**
+     * @return array{
      *     paths: array{page: array{literal-string&non-falsy-string}}
      * }
      */
