@@ -27,8 +27,8 @@
     },
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
-        "dotkernel/dot-log": "^5.4.0 || ^6.0.0",
-        "dotkernel/dot-errorhandler": "^5.1.0 || ^6.0.0",
+        "dotkernel/dot-log": "^5.4.0",
+        "dotkernel/dot-errorhandler": "^6.0.0",
         "laminas/laminas-component-installer": "^3.9.0",
         "laminas/laminas-config-aggregator": "^1.21.0",
         "laminas/laminas-diactoros": "^3.10.0",
