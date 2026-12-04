@@ -26,24 +26,27 @@
         }
     },
     "require": {
-        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
-        "dotkernel/dot-errorhandler": "^5.0.0",
-        "laminas/laminas-component-installer": "^3.5.0",
-        "laminas/laminas-config-aggregator": "^1.17.0",
-        "mezzio/mezzio": "^3.24.0",
-        "mezzio/mezzio-fastroute": "^3.13.0",
-        "mezzio/mezzio-twigrenderer": "^2.17.0"
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
+        "dotkernel/dot-log": "^5.4.0",
+        "dotkernel/dot-errorhandler": "^6.0.0",
+        "laminas/laminas-component-installer": "^3.9.0",
+        "laminas/laminas-config-aggregator": "^1.21.0",
+        "laminas/laminas-diactoros": "^3.10.0",
+        "laminas/laminas-servicemanager": "^4.6.0",
+        "mezzio/mezzio": "^3.29.0",
+        "mezzio/mezzio-fastroute": "^3.15.0",
+        "mezzio/mezzio-twigrenderer": "^2.21.0"
     },
     "require-dev": {
-        "filp/whoops": "^2.17.0",
-        "laminas/laminas-coding-standard": "^3.0.1",
-        "laminas/laminas-development-mode": "^3.13.0",
-        "phpstan/phpstan": "^2.1.2",
-        "phpstan/phpstan-phpunit": "^2.0.4",
+        "filp/whoops": "^2.19.0",
+        "laminas/laminas-coding-standard": "^3.1.0",
+        "laminas/laminas-development-mode": "^3.16.0",
+        "phpstan/phpstan": "^2.4.0",
+        "phpstan/phpstan-phpunit": "^2.1.7",
         "phpunit/phpunit": "^12.5.23",
         "roave/security-advisories": "dev-master",
-        "symfony/var-dumper": "^7.2.3",
-        "vincentlanglet/twig-cs-fixer": "^4.0.0"
+        "symfony/var-dumper": "^7.2.3 || ^8.0.0",
+        "vincentlanglet/twig-cs-fixer": "^4.2.0"
     },
     "autoload": {
         "psr-4": {
@@ -61,7 +64,11 @@
             "@development-enable"
         ],
         "post-update-cmd": [
-            "php bin/composer-post-install-script.php"
+            "php bin/composer-post-install-script.php",
+            "@clear-config-cache"
+        ],
+        "post-install-cmd": [
+            "@clear-config-cache"
         ],
         "development-disable": "laminas-development-mode disable",
         "development-enable": "laminas-development-mode enable",

@@ -16,7 +16,7 @@ class ConfigProviderTest extends TestCase
     /** @var array<string, array<string, mixed>>*/
     protected array $config = [];
 
-    protected function setup(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -57,6 +57,19 @@ class ConfigProviderTest extends TestCase
         $this->assertArrayHasKey('aliases', $this->config['dependencies']);
         $this->assertIsArray($this->config['dependencies']['aliases']);
         $this->assertArrayHasKey(PageServiceInterface::class, $this->config['dependencies']['aliases']);
+    }
+
+    public function testConfigHasPageRoutes(): void
+    {
+        $this->assertSame(
+            [
+                'page' => [
+                    'about'      => 'about',
+                    'who-we-are' => 'who-we-are',
+                ],
+            ],
+            $this->config['routes']
+        );
     }
 
     public function testGetTemplates(): void

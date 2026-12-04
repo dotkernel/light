@@ -8,57 +8,36 @@ use Light\Page\Handler\GetPageViewHandler;
 use Light\Page\RoutesDelegator;
 use Mezzio\Application;
 use Mezzio\Router\Route;
-use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\TestCase;
-use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
-use Psr\Container\NotFoundExceptionInterface;
-
-use function sprintf;
+use Psr\Http\Server\MiddlewareInterface;
 
 class RoutesDelegatorTest extends TestCase
 {
-    /**
-     * @throws ContainerExceptionInterface
-     * @throws Exception
-     * @throws NotFoundExceptionInterface
-     */
-    public function testWillInvoke(): void
+    public function testRegistersOneGetRoutePerConfiguredPage(): void
     {
-        $moduleName   = 'test';
-        $routeName    = 'test_route_name';
-        $routeUri     = sprintf('/%s/%s', $moduleName, $routeName);
-        $templateName = sprintf('%s::%s', $moduleName, $routeName);
-
         $container = $this->createStub(ContainerInterface::class);
-        $app       = $this->createMock(Application::class);
-
-        $app->method('get')->willReturn($this->createStub(Route::class));
-        $app
-            ->expects($this->exactly(1))
-            ->method('get')
-            ->willReturnCallback(function (...$args) use ($routeUri, $templateName) {
-                $this->assertSame($routeUri, $args[0]);
-                $this->assertSame([GetPageViewHandler::class], [$args[1]]);
-                $this->assertSame($templateName, $args[2]);
-            });
-
         $container->method('get')->willReturn([
             'routes' => [
-                $moduleName => [
-                    $routeName => $routeName,
-                ],
+                'page' => ['about' => 'about'],
             ],
         ]);
 
-        $application  = (new RoutesDelegator())(
-            $container,
-            '',
-            $callback = function () use ($app) {
-                return $app;
-            }
+        $route = new Route(
+            '/page/about',
+            $this->createStub(MiddlewareInterface::class),
+            ['GET'],
+            'page::about'
         );
 
-        $this->assertContainsOnlyInstancesOf(Application::class, [$application]);
+        $app = $this->createMock(Application::class);
+        $app->expects($this->once())
+            ->method('get')
+            ->with('/page/about', GetPageViewHandler::class, 'page::about')
+            ->willReturn($route);
+
+        $result = (new RoutesDelegator())($container, Application::class, static fn (): Application => $app);
+
+        $this->assertSame($app, $result);
     }
 }
