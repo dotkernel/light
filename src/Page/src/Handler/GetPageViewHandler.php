@@ -10,6 +10,7 @@ use Mezzio\Template\TemplateRendererInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use RuntimeException;
 
 class GetPageViewHandler implements RequestHandlerInterface
 {
@@ -20,10 +21,14 @@ class GetPageViewHandler implements RequestHandlerInterface
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        $template = $request->getAttribute(RouteResult::class)->getMatchedRouteName();
+        $routeResult = $request->getAttribute(RouteResult::class);
+        $routeName   = $routeResult instanceof RouteResult ? $routeResult->getMatchedRouteName() : false;
+        if ($routeName === false || $routeName === '') {
+            throw new RuntimeException('The page handler needs a matched route. Route the request before dispatch.');
+        }
 
         return new HtmlResponse(
-            $this->template->render($template)
+            $this->template->render($routeName)
         );
     }
 }

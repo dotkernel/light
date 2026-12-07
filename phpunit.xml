@@ -6,14 +6,17 @@
          displayDetailsOnPhpunitNotices="true"
          displayDetailsOnTestsThatTriggerDeprecations="true"
          displayDetailsOnPhpunitDeprecations="true"
-         stopOnError="true">
+         failOnDeprecation="true"
+         failOnNotice="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         failOnPhpunitDeprecation="true">
     <testsuites>
         <testsuite name="UnitTests">
             <directory>./test/Unit</directory>
             <exclude>./test/Unit/UnitTest.php</exclude>
         </testsuite>
     </testsuites>
-    <coverage/>
     <source>
         <include>
             <directory>./src</directory>

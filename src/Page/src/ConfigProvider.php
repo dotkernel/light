@@ -14,7 +14,7 @@ use Mezzio\Application;
 class ConfigProvider
 {
     /**
-    @return array{
+     * @return array{
      *     dependencies: array<mixed>,
      *     templates: array<mixed>,
      * }
@@ -28,7 +28,7 @@ class ConfigProvider
     }
 
     /**
-    @return array{
+     * @return array{
      *     delegators: array<class-string, array<class-string>>,
      *     factories: array<class-string, class-string>,
      *     aliases: array<class-string, class-string>
@@ -53,7 +53,7 @@ class ConfigProvider
     }
 
     /**
-    @return array{
+     * @return array{
      *     paths: array{page: array{literal-string&non-falsy-string}}
      * }
      */

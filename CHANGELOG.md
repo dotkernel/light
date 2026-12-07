@@ -1,5 +1,116 @@
 # Changelog
 
+## 1.6.0 - TBD
+
+### Changed
+
+* Widened `dotkernel/dot-errorhandler` to `^5.1.0 || ^6.0.0`
+* Bumped the lower bounds of `laminas/*`, `mezzio/*` and dev dependencies
+* `GetPageViewHandler` throws a `RuntimeException` when no route matched
+* Masked session and authorization values in the error log
+* Composer clears the configuration cache after install and update
+* Tests use real `Route` and `RouteResult` objects
+* PHPUnit fails on deprecations, notices, warnings and risky tests
+* Vite config and npm vulnerability fixes by [@georgeStan](https://github.com/georgeStan) in [#120](https://github.com/dotkernel/light/pull/120) and [#123](https://github.com/dotkernel/light/pull/123)
+* Aligned README with dotkernel.com wording by [@arhimede](https://github.com/arhimede) in [#119](https://github.com/dotkernel/light/pull/119)
+* Renovate dependency and action updates in #118 to #127
+
+### Added
+
+* Support for PHP 8.6
+* `dotkernel/dot-log`, `laminas/laminas-diactoros` and `laminas/laminas-servicemanager` as direct requirements
+* Tests for the App module and the factories
+
+### Deprecated
+
+* Nothing
+
+### Removed
+
+* Nothing
+
+### Fixed
+
+* `composer check` failed because the tests doubled final `mezzio-router` classes
+
+## 1.5.0 - 2026-08-03
+
+### Changed
+
+* Issue [#72](https://github.com/dotkernel/light/issues/72): Bumped `phpunit/phpunit` to `^12.5.23` by [@OStefan2001](https://github.com/OStefan2001) in [#73](https://github.com/dotkernel/light/pull/73)
+* Updated the Qodana action by [@arhimede](https://github.com/arhimede) in [#71](https://github.com/dotkernel/light/pull/71) and [#74](https://github.com/dotkernel/light/pull/74)
+* Updated README and `package.json` by [@bidi47](https://github.com/bidi47) in [#95](https://github.com/dotkernel/light/pull/95)
+* Cleaned branch `1.0` by [@georgeStan](https://github.com/georgeStan) in [#114](https://github.com/dotkernel/light/pull/114)
+* Fixed ambiguities in README by [@arhimede](https://github.com/arhimede) in [#116](https://github.com/dotkernel/light/pull/116)
+* Renovate dependency and action updates in #76 to #113
+
+### Added
+
+* Issue [#97](https://github.com/dotkernel/light/issues/97): Workflow that builds the JS and CSS assets by [@alexmerlin](https://github.com/alexmerlin) in [#98](https://github.com/dotkernel/light/pull/98)
+* Renovate configuration in [#75](https://github.com/dotkernel/light/pull/75)
+
+### Deprecated
+
+* Nothing
+
+### Removed
+
+* Nothing
+
+### Fixed
+
+* Nothing
+
+## 1.4.0 - 2025-10-31
+
+### Changed
+
+* Issue [#61](https://github.com/dotkernel/light/issues/61): Increased PHPStan level by [@Howriq](https://github.com/Howriq) in [#63](https://github.com/dotkernel/light/pull/63)
+* Updated the Qodana workflow by [@arhimede](https://github.com/arhimede) in [#64](https://github.com/dotkernel/light/pull/64)
+* Updated the Mezzio version by [@arhimede](https://github.com/arhimede) in [#65](https://github.com/dotkernel/light/pull/65)
+* Updated the Packagist dependency badge by [@arhimede](https://github.com/arhimede) in [#66](https://github.com/dotkernel/light/pull/66)
+
+### Added
+
+* Support for PHP 8.5 by [@arhimede](https://github.com/arhimede) in [#68](https://github.com/dotkernel/light/pull/68)
+
+### Deprecated
+
+* Nothing
+
+### Removed
+
+* Nothing
+
+### Fixed
+
+* Nothing
+
+## 1.3.0 - 2025-04-29
+
+### Changed
+
+* Replaced webpack with Vite by [@georgeStan](https://github.com/georgeStan) in [#50](https://github.com/dotkernel/light/pull/50)
+* Updated the title and added PSR-15 on the index page by [@arhimede](https://github.com/arhimede) in [#54](https://github.com/dotkernel/light/pull/54)
+* Updated `.gitignore` by [@alexmerlin](https://github.com/alexmerlin) in [#55](https://github.com/dotkernel/light/pull/55)
+* Updated the README section about static modules by [@bidi47](https://github.com/bidi47) in [#60](https://github.com/dotkernel/light/pull/60)
+
+### Added
+
+* Nothing
+
+### Deprecated
+
+* Nothing
+
+### Removed
+
+* Removed `.DS_Store` files by [@arhimede](https://github.com/arhimede) in [#56](https://github.com/dotkernel/light/pull/56) and [#57](https://github.com/dotkernel/light/pull/57)
+
+### Fixed
+
+* Nothing
+
 ## 1.2.0 - 2025-03-03
 
 Implemented `PSR-15`-compliant request handlers, which replace request controllers.

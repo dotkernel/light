@@ -71,8 +71,8 @@ Documentation is available at: https://docs.dotkernel.org/light-documentation/
 
 ## Requirements
 
-- **PHP** 8.3, 8.4 or 8.5 (`~8.3.0 || ~8.4.0 || ~8.5.0`).
-  All three versions are covered by CI.
+- **PHP** 8.3, 8.4, 8.5 or 8.6 (`~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0`).
+  All four versions are covered by CI.
 - **Node.js** `^20.19.0 || >=22.12.0` — required by the Vite and Sass versions used to build the interface.
 
 npm ships bundled with Node.js, so any supported Node.js release provides a compatible npm.
@@ -143,7 +143,8 @@ cp config/autoload/local.php.dist config/autoload/local.php
 ```
 
 > A Composer hook normally creates this file for you, but it is registered on `post-update-cmd` only, so it does not run for installs performed from an existing `composer.lock`.
-> The file is git-ignored and holds your local settings — `application.url` and the page routes are defined here and nowhere else.
+> The file is git-ignored and holds your local settings, for example `application.url`.
+> The page routes are defined in this file and nowhere else.
 
 ## Development Mode
 
@@ -209,6 +210,7 @@ You should see the `Dotkernel Light` welcome page.
 
 **NOTE:**
 
+- `composer install` and `composer update` clear the configuration cache automatically.
 - If you are getting exceptions or errors regarding some missing services, clear the configuration cache:
 
 ```shell
