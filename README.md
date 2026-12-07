@@ -73,7 +73,7 @@ Documentation is available at: https://docs.dotkernel.org/light-documentation/
 
 - **PHP** 8.3, 8.4, 8.5 or 8.6 (`~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0`).
   All four versions are covered by CI.
-- **Node.js** `^20.19.0 || >=22.12.0` — required by the Vite and Sass versions used to build the interface.
+- **Node.js** `>=22.12.0` — required by the Vite and Sass versions used to build the interface.
 
 npm ships bundled with Node.js, so any supported Node.js release provides a compatible npm.
 
@@ -160,7 +160,7 @@ composer development-enable
 
 ## Bundling Static Modules
 
-> Prerequisite software: Node.js `^20.19.0 || >=22.12.0`
+> Prerequisite software: Node.js `>=22.12.0`
 
 To install dependencies into the `node_modules` directory run this command.
 
