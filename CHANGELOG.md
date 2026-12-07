@@ -27,7 +27,7 @@
 
 ### Removed
 
-* Nothing
+* Support for Node.js 20. `package.json` requires Node.js `>=22.12.0`, and the asset build workflow no longer runs on Node.js 20
 
 ### Fixed
 
