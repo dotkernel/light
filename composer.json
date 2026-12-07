@@ -43,7 +43,7 @@
         "laminas/laminas-development-mode": "^3.16.0",
         "phpstan/phpstan": "^2.4.0",
         "phpstan/phpstan-phpunit": "^2.1.7",
-        "phpunit/phpunit": "^12.5.23",
+        "phpunit/phpunit": "^13.0.0",
         "roave/security-advisories": "dev-master",
         "symfony/var-dumper": "^7.2.3 || ^8.0.0",
         "vincentlanglet/twig-cs-fixer": "^4.2.0"
