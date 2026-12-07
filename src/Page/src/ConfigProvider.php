@@ -16,7 +16,6 @@ class ConfigProvider
     /**
      * @return array{
      *     dependencies: array<mixed>,
-     *     routes: array<mixed>,
      *     templates: array<mixed>,
      * }
      */
@@ -24,7 +23,6 @@ class ConfigProvider
     {
         return [
             'dependencies' => $this->getDependencies(),
-            'routes'       => $this->getRoutes(),
             'templates'    => $this->getTemplates(),
         ];
     }
@@ -50,22 +48,6 @@ class ConfigProvider
             ],
             'aliases'    => [
                 PageServiceInterface::class => PageService::class,
-            ],
-        ];
-    }
-
-    /**
-     * Page routes. Each key is the URI segment after "/page/", and each value is the template name.
-     * The RoutesDelegator registers each entry as "/page/<key>" with the route name "page::<value>".
-     *
-     * @return array{page: array<non-empty-string, non-empty-string>}
-     */
-    public function getRoutes(): array
-    {
-        return [
-            'page' => [
-                'about'      => 'about',
-                'who-we-are' => 'who-we-are',
             ],
         ];
     }

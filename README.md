@@ -144,7 +144,7 @@ cp config/autoload/local.php.dist config/autoload/local.php
 
 > A Composer hook normally creates this file for you, but it is registered on `post-update-cmd` only, so it does not run for installs performed from an existing `composer.lock`.
 > The file is git-ignored and holds your local settings, for example `application.url`.
-> The page routes are defined in `src/Page/src/ConfigProvider.php`.
+> The page routes are defined in this file and nowhere else.
 
 ## Development Mode
 

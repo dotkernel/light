@@ -6,7 +6,6 @@
 
 * Widened `dotkernel/dot-errorhandler` to `^5.1.0 || ^6.0.0`
 * Bumped the lower bounds of `laminas/*`, `mezzio/*` and dev dependencies
-* Moved the page routes from `local.php.dist` to `Light\Page\ConfigProvider`
 * `GetPageViewHandler` throws a `RuntimeException` when no route matched
 * Masked session and authorization values in the error log
 * Composer clears the configuration cache after install and update
@@ -20,7 +19,7 @@
 
 * Support for PHP 8.6
 * `dotkernel/dot-log`, `laminas/laminas-diactoros` and `laminas/laminas-servicemanager` as direct requirements
-* Tests for the App module, the factories and the page routes
+* Tests for the App module and the factories
 
 ### Deprecated
 
