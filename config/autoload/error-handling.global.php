@@ -29,8 +29,14 @@ use Dot\ErrorHandler\Extra\Provider\TraceProvider;
 use Dot\ErrorHandler\Extra\ReplacementStrategy;
 use Dot\Log\Formatter\Json;
 use Dot\Log\Logger;
+use Dot\Log\LoggerServiceFactory;
 
 return [
+    'dependencies'     => [
+        'factories' => [
+            'dot-log.default_logger' => LoggerServiceFactory::class,
+        ],
+    ],
     'dot-errorhandler' => [
         'loggerEnabled'           => true,
         'logger'                  => 'dot-log.default_logger',
