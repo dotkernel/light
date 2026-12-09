@@ -27,14 +27,14 @@ use Dot\ErrorHandler\Extra\Provider\ServerProvider;
 use Dot\ErrorHandler\Extra\Provider\SessionProvider;
 use Dot\ErrorHandler\Extra\Provider\TraceProvider;
 use Dot\ErrorHandler\Extra\ReplacementStrategy;
+use Dot\Log\Factory\LoggerFactory;
 use Dot\Log\Formatter\Json;
 use Dot\Log\Logger;
-use Dot\Log\LoggerServiceFactory;
 
 return [
     'dependencies'     => [
         'factories' => [
-            'dot-log.default_logger' => LoggerServiceFactory::class,
+            'dot-log.default_logger' => LoggerFactory::class,
         ],
     ],
     'dot-errorhandler' => [
