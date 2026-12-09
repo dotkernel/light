@@ -4,7 +4,8 @@
 
 ### Changed
 
-* Widened `dotkernel/dot-errorhandler` to `^5.1.0 || ^6.0.0`
+* Bumped `dotkernel/dot-errorhandler` and `dotkernel/dot-log` to `^6.0.0`
+* `config/autoload/error-handling.global.php` registers the `dot-log.default_logger` service with `Dot\Log\Factory\LoggerFactory`, because `dot-log` 6 no longer creates logger services
 * Bumped the lower bounds of `laminas/*`, `mezzio/*` and dev dependencies
 * `GetPageViewHandler` throws a `RuntimeException` when no route matched
 * Masked session and authorization values in the error log
@@ -27,6 +28,7 @@
 
 ### Removed
 
+* Support for `dotkernel/dot-errorhandler` 5 and `dotkernel/dot-log` 5
 * Support for Node.js 20. `package.json` requires Node.js `>=22.12.0`, and the asset build workflow no longer runs on Node.js 20
 
 ### Fixed
