@@ -33,7 +33,7 @@
     "pre-commit": "^2.0.0",
     "sass": "^1.86.3",
     "vite": "^8.0.0",
-    "vite-plugin-minify": "^3.0.0",
+    "vite-plugin-minify": "^4.0.0",
     "vite-plugin-static-copy": "^4.1.0"
   }
 }
